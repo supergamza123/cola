@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>collatz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <p class="eyebrow">Collatz</p>
+            <h1>과정 모아보기</h1>
+            <p class="hint">숫자를 계산하면 목록에 쌓입니다. 한 과정의 중간값을 보거나, 비교 칸에서 두 결과를 체크해 어디서 겹치는지 확인할 수 있습니다.</p>
+        </header>
+
+        <section class="panel">
+            <div class="input">
+                <input type="text" id="number" placeholder="예: 27   또는   6, 27, 97   또는   1-20">
+                <button id="calculate">계산해서 모으기</button>
+            </div>
+            <p id="message" class="message" hidden></p>
+
+            <div class="stats">
+                <div>
+                    <span>모은 결과</span>
+                    <strong id="statCount">0</strong>
+                </div>
+                <div>
+                    <span>가장 긴 단계</span>
+                    <strong id="statMaxSteps">-</strong>
+                </div>
+                <div>
+                    <span>가장 큰 최댓값</span>
+                    <strong id="statMaxPeak">-</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>모은 결과</h2>
+                    <p class="section-copy">줄을 누르면 그 과정을 보고, 비교 칸을 두 개 체크하면 두 과정을 비교합니다.</p>
+                </div>
+                <div class="toolbar">
+                    <label>
+                        정렬
+                        <select id="sortBy">
+                            <option value="added">모은 순</option>
+                            <option value="start">입력값</option>
+                            <option value="steps">단계 수</option>
+                            <option value="peak">최댓값</option>
+                        </select>
+                    </label>
+                    <button id="clearAll" type="button" class="ghost">목록 비우기</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="check-col">비교</th>
+                            <th>입력값</th>
+                            <th>단계</th>
+                            <th>최댓값</th>
+                            <th>수열</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultTable"></tbody>
+                </table>
+                <p id="emptyState" class="empty">아직 모은 결과가 없습니다.</p>
+            </div>
+        </section>
+
+        <section class="panel compare" id="comparePanel">
+            <h2>두 과정 비교</h2>
+            <p id="compareHint" class="compare-note">목록의 비교 칸에서 결과 두 개를 체크하세요.</p>
+            <div id="compareBody"></div>
+        </section>
+
+        <div class="split">
+            <section class="panel detail">
+                <h2>과정 보기</h2>
+                <p id="detailSummary">목록에서 결과를 누르면 계산 과정이 나옵니다.</p>
+                <ol id="historyList"></ol>
+            </section>
+
+            <section class="panel values">
+                <h2>이 과정에서 나온 수</h2>
+                <p id="valueSummary">목록에서 결과를 누르면 중간값을 비교하고 중복된 수를 찾을 수 있습니다.</p>
+
+                <div class="value-toolbar">
+                    <label>
+                        값 정렬
+                        <select id="valueSort">
+                            <option value="order">나온 순서</option>
+                            <option value="asc">작은 순</option>
+                            <option value="desc">큰 순</option>
+                        </select>
+                    </label>
+                    <input type="text" id="valueSearch" placeholder="이 과정에 나온 수 찾기">
+                </div>
+                <p id="valueSearchResult" class="value-search-result" hidden></p>
+                <div id="duplicateBox" class="duplicate-box"></div>
+
+                <div class="table-wrap">
+                    <table class="value-table">
+                        <thead>
+                            <tr>
+                                <th>나온 위치</th>
+                                <th>값</th>
+                                <th>짝/홀</th>
+                                <th>앞 수와 비교</th>
+                                <th>등장 횟수</th>
+                            </tr>
+                        </thead>
+                        <tbody id="valueTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="collatz.js"></script>
+</body>
+</html>
